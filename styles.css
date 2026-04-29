@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  --light: #f0d9b5;
+  --dark: #b58863;
+  --accent: #50c878;
+  --bg: #11151c;
+  --panel: #1b2430;
+  --text: #e5e9f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, #232c3b, var(--bg));
+  color: var(--text);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.status-panel {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.clock-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.clock {
+  border: 1px solid #455;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.35rem;
+  padding: 0.45rem 0.75rem;
+  background: #121925;
+}
+
+.clock.active {
+  outline: 2px solid var(--accent);
+}
+
+.turn, .status { text-align: center; }
+
+.controls {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+button {
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2e3d56;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.board-wrapper {
+  display: grid;
+  grid-template-columns: minmax(320px, 560px) minmax(200px, 1fr);
+  gap: 1rem;
+}
+
+#board {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 3px solid #000;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  user-select: none;
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  cursor: pointer;
+}
+
+.square.light { background: var(--light); color: #111; }
+.square.dark { background: var(--dark); color: #111; }
+.square.selected { box-shadow: inset 0 0 0 4px #0070f3; }
+.square.legal { box-shadow: inset 0 0 0 4px var(--accent); }
+
+.move-list {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  list-style-position: inside;
+  background: var(--panel);
+  border-radius: 12px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+@media (max-width: 860px) {
+  .board-wrapper { grid-template-columns: 1fr; }
+}

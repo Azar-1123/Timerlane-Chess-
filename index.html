@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timerlane Chess</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/1.0.0/chess.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="app">
+    <h1>Timerlane Chess</h1>
+
+    <section class="status-panel">
+      <div class="clock-row">
+        <div class="clock" id="blackClock">05:00</div>
+        <div class="turn" id="turnDisplay">White to move</div>
+        <div class="clock active" id="whiteClock">05:00</div>
+      </div>
+      <p class="status" id="status">Pick a piece and make a legal move.</p>
+      <div class="controls">
+        <button id="newGameBtn">New Game</button>
+        <button id="flipBoardBtn">Flip Board</button>
+      </div>
+    </section>
+
+    <section class="board-wrapper">
+      <div id="board" aria-label="chess board"></div>
+      <ol id="moveList" class="move-list" aria-label="move list"></ol>
+    </section>
+  </main>
+</body>
+</html>
